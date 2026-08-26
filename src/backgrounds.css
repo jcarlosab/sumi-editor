@@ -1,0 +1,28 @@
+/* Custom SVG Patterns for Editor Backgrounds */
+
+#editor-mount[data-bg="dots"] .cm-scroller {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: calc(var(--editor-font-size) * var(--editor-line-height)) calc(var(--editor-font-size) * var(--editor-line-height));
+  background-position: 0 calc(24px + (var(--editor-font-size) * var(--editor-line-height) / 2) - 1px);
+  background-attachment: local;
+}
+
+#editor-mount[data-bg="grid"] .cm-scroller {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  /* Make the grid perfectly square by using the dynamic line height for both width and height */
+  background-size: calc(var(--editor-font-size) * var(--editor-line-height)) calc(var(--editor-font-size) * var(--editor-line-height));
+  /* Offset by 24px to match the editor's internal top padding */
+  background-position: 0 24px;
+  background-attachment: local;
+}
+
+#editor-mount[data-bg="ruled"] .cm-scroller {
+  background-image: linear-gradient(transparent 95%, var(--border) 95%);
+  /* Matches standard line height perfectly regardless of user settings */
+  background-size: 100% calc(var(--editor-font-size) * var(--editor-line-height));
+  /* Offset by 24px to match the editor's internal top padding, plus line height */
+  background-position: 0 calc(24px + (var(--editor-font-size) * var(--editor-line-height)) - 1px);
+  background-attachment: local;
+}

@@ -1,0 +1,61 @@
+/* ─── Ink · GitHub Theme ────────────────────────────────────────────────────── */
+/* Clean GitHub.com aesthetic with slightly warmer tones */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --bg:              #ffffff;
+  --bg-secondary:    #f6f8fa;
+  --bg-tertiary:     #eaeef2;
+  --surface:         #ffffff;
+  --surface-hover:   #f3f4f6;
+  --border:          #d0d7de;
+  --border-subtle:   #eaeef2;
+
+  --fg:              #24292f;
+  --fg-muted:        #57606a;
+  --fg-subtle:       #8c959f;
+
+  --accent:          #0969da;
+  --accent-hover:    #0550ae;
+  --accent-muted:    #ddf4ff;
+  --accent-success:  #1a7f37;
+  --accent-warning:  #bf8700;
+  --accent-danger:   #cf222e;
+
+  --gutter-fg:       #b0b8c1;
+  --active-line-bg:  #f2f5f9;
+  --selection-bg:    #b6d4fe;
+
+  /* GitHub-flavoured syntax colours */
+  --syntax-heading:     #0550ae;
+  --syntax-strong:      #24292f;
+  --syntax-em:          #8250df;
+  --syntax-link:        #0969da;
+  --syntax-code:        #cf222e;
+  --syntax-keyword:     #cf222e;
+  --syntax-string:      #0a3069;
+  --syntax-comment:     #6e7781;
+  --syntax-meta:        #6e7781;
+  --syntax-punctuation: #6e7781;
+
+  --font-ui:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --editor-font-size: 16px;
+  --editor-max-width: 800px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(27,31,36,0.12), 0 1px 2px rgba(27,31,36,0.04);
+  --shadow-md: 0 4px 16px rgba(27,31,36,0.16);
+  --shadow-lg: 0 8px 32px rgba(27,31,36,0.24);
+
+  --toolbar-h:       44px;
+  --tab-h:           36px;
+  --block-toolbar-h: 38px;
+  --statusbar-h:     26px;
+}
+
+/* Reuse all structural CSS from light theme */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

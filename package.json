@@ -1,0 +1,28 @@
+{
+  "name": "sumi",
+  "version": "1.0.0",
+  "description": "A modern, minimal Markdown editor for desktop",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "bundle": "esbuild src/renderer.js --bundle --outfile=dist/bundle.js --platform=browser --sourcemap --loader:.svg=text",
+    "start": "npm run bundle && electron .",
+    "dev": "npm run bundle && electron . --inspect",
+    "build:win": "npm run bundle && electron-builder --win",
+    "pack": "npm run bundle && electron-builder --dir"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.7.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/state": "^6.5.1",
+    "@codemirror/view": "^6.36.2",
+    "@lezer/highlight": "^1.2.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.9.0",
+    "esbuild": "^0.24.0"
+  }
+}

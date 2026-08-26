@@ -1,0 +1,61 @@
+:root {
+  /* Surface colours */
+  --bg:              #2e3440;
+  --bg-secondary:    #3b4252;
+  --bg-tertiary:     #434c5e;
+  --surface:         #3b4252;
+  --surface-hover:   #434c5e;
+  --border:          #434c5e;
+  --border-subtle:   #4c566a;
+
+  /* Text */
+  --fg:              #d8dee9;
+  --fg-muted:        #4c566a;
+  --fg-subtle:       #4c566a;
+
+  /* Accent */
+  --accent:          #88c0d0;
+  --accent-hover:    #81a1c1;
+  --accent-muted:    #5e81ac;
+  --accent-success:  #a3be8c;
+  --accent-warning:  #ebcb8b;
+  --accent-danger:   #bf616a;
+
+  /* Editor */
+  --editor-bg:       transparent;
+  --gutter-fg:       #4c566a;
+  --active-line-bg:  rgba(67, 76, 94, 0.2);
+  --selection-bg:    rgba(67, 76, 94, 0.5);
+
+  /* Syntax */
+  --syntax-heading:     #8fbcbb;
+  --syntax-strong:      #d08770;
+  --syntax-em:          #ebcb8b;
+  --syntax-link:        #81a1c1;
+  --syntax-code:        #a3be8c;
+  --syntax-keyword:     #81a1c1;
+  --syntax-string:      #a3be8c;
+  --syntax-comment:     #4c566a;
+  --syntax-meta:        #4c566a;
+  --syntax-punctuation: #eceff4;
+
+  /* Typography */
+  --font-ui:    'Inter', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --editor-font-size: 15px;
+  --editor-max-width: 900px;
+
+  /* Spacing & Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+
+  /* Toolbar */
+  --toolbar-h:       44px;
+  --tab-h:           36px;
+  --block-toolbar-h: 38px;
+  --statusbar-h:     26px;
+}

@@ -1,0 +1,42 @@
+{
+  "appId": "com.sumi.editor",
+  "productName": "Sumi",
+  "copyright": "Copyright © 2026 Sumi",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "src/**/*",
+    "dist/**/*",
+    "themes/**/*",
+    "assets/**/*"
+  ],
+  "fileAssociations": [
+    {
+      "ext": "md",
+      "name": "Markdown",
+      "description": "Markdown Document",
+      "role": "Editor"
+    },
+    {
+      "ext": "markdown",
+      "name": "Markdown",
+      "role": "Editor"
+    }
+  ],
+  "win": {
+    "icon": "assets/icon.ico",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Sumi"
+  }
+}

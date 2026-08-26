@@ -1,0 +1,172 @@
+:root {
+  /* Surface colours */
+  --bg:              #f5f0e6;
+  --bg-secondary:    #f5f0e6;
+  --bg-tertiary:     #e5dcc8;
+  --surface:         #f5f0e6;
+  --surface-hover:   #d4c4a8;
+  --border:          #c9bda8;
+  --border-subtle:   #d4c4a8;
+
+  /* Text */
+  --fg:              #3d3423;
+  --fg-muted:        #7a6c54;
+  --fg-subtle:       #9a8b74;
+
+  /* Accent */
+  --accent:          #b83b3b;
+  --accent-hover:    #d45555;
+  --accent-muted:    #e8c4c4;
+  --accent-success:  #6b8e23;
+  --accent-warning:  #b8860b;
+  --accent-danger:   #b83b3b;
+
+  /* Editor */
+  --editor-bg:       transparent;
+  --gutter-fg:       #9a8b74;
+  --active-line-bg:  rgba(200, 180, 140, 0.25);
+  --selection-bg:    #c9b896;
+
+  /* Syntax */
+  --syntax-heading:     #b83b3b;
+  --syntax-strong:      #3d3423;
+  --syntax-em:          #6b5d4a;
+  --syntax-link:        #8b4513;
+  --syntax-code:        #b83b3b;
+  --syntax-keyword:     #8b4513;
+  --syntax-string:      #6b8e23;
+  --syntax-comment:     #9a8b74;
+  --syntax-meta:        #7a6c54;
+  --syntax-punctuation: #7a6c54;
+
+  /* Typography */
+  --font-ui:    'Inter', system-ui, sans-serif;
+  --font-mono:  'Georgia', 'Times New Roman', serif;
+  --editor-font-size: 15px;
+  --editor-max-width: 900px;
+
+  /* Spacing & Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.15);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.2);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.25);
+
+  /* Toolbar */
+  --toolbar-h:       44px;
+  --tab-h:           36px;
+  --block-toolbar-h: 38px;
+  --statusbar-h:     26px;
+}
+
+[data-theme="edo"] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+[data-theme="edo"] #tab-bar,
+[data-theme="edo"] #block-toolbar,
+[data-theme="edo"] #status-bar {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+[data-theme="edo"] .toolbar-btn,
+[data-theme="edo"] .tab-item {
+  color: var(--fg);
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+[data-theme="edo"] .toolbar-btn:hover,
+[data-theme="edo"] .tab-item:hover {
+  background: var(--surface-hover);
+}
+
+[data-theme="edo"] .tab-item.active {
+  background: var(--bg);
+}
+
+[data-theme="edo"] #settings-panel {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+[data-theme="edo"] .theme-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+[data-theme="edo"] .cm-editor {
+  background: var(--bg) !important;
+}
+
+[data-theme="edo"] .cm-scroller {
+  font-family: var(--font-mono);
+}
+
+[data-theme="edo"] .cm-editor .cm-content {
+  color: var(--fg);
+  caret-color: var(--accent);
+}
+
+[data-theme="edo"] .cm-editor .cm-gutters {
+  background: transparent !important;
+  color: var(--gutter-fg);
+  border-right: none !important;
+}
+
+[data-theme="edo"] .cm-editor .cm-activeLineGutter {
+  background: var(--active-line-bg);
+}
+
+[data-theme="edo"] .cm-editor .cm-activeLine {
+  background: var(--active-line-bg);
+}
+
+[data-theme="edo"] .cm-editor .cm-selectionBackground,
+[data-theme="edo"] ::selection {
+  background: var(--selection-bg) !important;
+}
+
+[data-theme="edo"] .cm-editor .cm-cursor {
+  border-left-color: var(--accent);
+}
+
+[data-theme="edo"] a { color: var(--syntax-link); }
+
+[data-theme="edo"] .cm-code-line { background: var(--bg-tertiary); }
+
+[data-theme="edo"] .setting-item select,
+[data-theme="edo"] .toolbar-heading-select {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+[data-theme="edo"] select option {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+[data-theme="edo"] .radio-group label {
+  color: var(--fg-muted);
+}
+
+[data-theme="edo"] input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+[data-theme="edo"] input[type="range"] {
+  accent-color: var(--accent);
+}
+
+[data-theme="edo"] #status-bar {
+  gap: 16px;
+}
+
+[data-theme="edo"] #editor-mount[data-bg="dots"] .cm-scroller {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+}

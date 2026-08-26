@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'" />
+  <title>Sumi — Markdown Editor</title>
+  <meta name="description" content="A modern, minimal Markdown editor for desktop" />
+  <link rel="stylesheet" href="./base.css" />
+  <link id="theme-link" rel="stylesheet" href="../themes/dark.css" />
+  <link rel="stylesheet" href="./backgrounds.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code&family=Lora&family=Outfit:wght@400;500;600&family=Yuji+Syuku&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ── Tab Bar ───────────────────────────────────────────── -->
+    <nav id="tab-bar">
+      <button id="btn-new-tab" class="new-tab-btn" title="New Tab (Ctrl+N)">+</button>
+      <button id="btn-toggle-sidebar" class="panel-toggle" title="Toggle sidebar (Ctrl+Shift+E)">
+        <span data-icon="sidebar" data-icon-size="15"></span>
+      </button>
+    </nav>
+
+    <!-- ── Main Layout ───────────────────────────────────────── -->
+    <div id="main-layout">
+
+      <!-- Sidebar / File Explorer -->
+      <aside id="sidebar">
+        <div id="sidebar-header">
+          <span id="sidebar-title">Explorer</span>
+          <div id="sidebar-actions" class="hidden">
+            <button id="btn-open-folder-side" class="icon-btn" title="Open Folder… (Ctrl+Shift+O)">
+              <span data-icon="folder-open" data-icon-size="13"></span>
+            </button>
+            <button id="btn-refresh-tree" class="icon-btn" title="Refresh">
+              <span data-icon="refresh" data-icon-size="13"></span>
+            </button>
+            <button id="btn-collapse-tree" class="icon-btn" title="Collapse all">
+              <span data-icon="upload" data-icon-size="13"></span>
+            </button>
+            <button id="btn-close-sidebar" class="icon-btn" title="Close sidebar (Ctrl+Shift+E)">×</button>
+          </div>
+        </div>
+        <div id="file-tree" class="hidden"></div>
+        <div id="sidebar-empty">
+          <span data-icon="folder-open" data-icon-size="40"></span>
+          <p>No folder opened</p>
+          <button id="btn-open-folder" class="primary-btn">Open Folder…</button>
+          <span class="sidebar-hint">Ctrl+Shift+O</span>
+        </div>
+      </aside>
+      <div id="sidebar-resizer"></div>
+
+      <!-- Editor Column -->
+      <div id="editor-column">
+
+        <!-- Block Toolbar -->
+        <div id="block-toolbar"></div>
+
+        <!-- Editor Wrapper -->
+        <div id="editor-wrapper">
+          <div id="editor-mount" data-bg="none"></div>
+
+          <!-- Floating Selection Toolbar -->
+          <div id="floating-toolbar" aria-label="Formatting toolbar">
+            <!-- populated by toolbar.js -->
+          </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div id="status-bar">
+          <span class="brand-mark" title="Sumi">S</span>
+          <span id="status-debug" style="display:none"></span>
+          <span id="status-words">0 words</span>
+          <span class="status-sep">·</span>
+          <span id="status-lines">0 lines</span>
+          <span id="status-file"></span>
+          <button id="btn-settings" class="status-btn" title="Settings">
+            <span data-icon="settings" data-icon-size="15"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Panel (slide-in) -->
+  <div id="settings-overlay" class="hidden"></div>
+  <aside id="settings-panel">
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <button id="btn-close-settings" class="icon-btn">×</button>
+    </div>
+    <div class="settings-body">
+      <section class="settings-section">
+        <h3>Theme</h3>
+        <div class="theme-grid">
+          <button data-theme="dark" class="theme-card">
+            <div class="theme-preview dark-preview"></div>
+            <span>Dark</span>
+          </button>
+          <button data-theme="light" class="theme-card">
+            <div class="theme-preview light-preview"></div>
+            <span>Light</span>
+          </button>
+          <button data-theme="github" class="theme-card">
+            <div class="theme-preview github-preview" style="background:#fff;border:1px solid #ddd;"></div>
+            <span>GitHub</span>
+          </button>
+          <button data-theme="dracula" class="theme-card">
+            <div class="theme-preview dracula-preview" style="background:#282a36;border:1px solid #44475a;"></div>
+            <span>Dracula</span>
+          </button>
+          <button data-theme="nord" class="theme-card">
+            <div class="theme-preview nord-preview" style="background:#2e3440;border:1px solid #434c5e;"></div>
+            <span>Nord</span>
+          </button>
+          <button data-theme="edo" class="theme-card">
+            <div class="theme-preview" style="background:#f5f0e6;border:1px solid #c9bda8;"></div>
+            <span>Edo</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Typography</h3>
+        <div class="setting-item">
+          <label for="font-family-select">Typeface</label>
+          <select id="font-family-select">
+            <option value="system">System Mono</option>
+            <option value="'JetBrains Mono'">JetBrains Mono</option>
+            <option value="'Fira Code'">Fira Code</option>
+            <option value="Consolas">Consolas</option>
+            <option value="'Lora'">Lora (Serif)</option>
+            <option value="'Outfit'">Outfit (Sans)</option>
+          </select>
+        </div>
+        <div class="setting-item mt-2">
+          <label for="line-height-select">Line Spacing</label>
+          <select id="line-height-select">
+            <option value="1.5">Compact</option>
+            <option value="1.75" selected>Normal</option>
+            <option value="2.0">Relaxed</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Canvas Settings</h3>
+        <div class="setting-item">
+          <label for="bg-select">Background Pattern</label>
+          <select id="bg-select">
+            <option value="none">Solid</option>
+            <option value="dots">Dots</option>
+            <option value="grid">Grid</option>
+            <option value="ruled">Ruled Lines</option>
+          </select>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h3>Font Size</h3>
+        <div class="slider-row">
+          <span>12</span>
+          <input id="font-size-slider" type="range" min="12" max="22" value="15" />
+          <span>22</span>
+          <span id="font-size-value" class="font-size-value">15px</span>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h3>Editor Width</h3>
+        <div class="radio-group">
+          <label><input type="radio" name="editor-width" value="700" /> 700px</label>
+          <label><input type="radio" name="editor-width" value="900" checked /> 900px</label>
+          <label><input type="radio" name="editor-width" value="none" /> Full width</label>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h3>Behavior</h3>
+        <div class="setting-toggle">
+          <label for="toggle-line-numbers">Show Line Numbers</label>
+          <input type="checkbox" id="toggle-line-numbers" />
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <script src="../dist/bundle.js"></script>
+</body>
+
+</html>
