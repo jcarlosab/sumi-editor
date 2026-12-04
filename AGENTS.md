@@ -5,12 +5,13 @@
 - **The renderer must be re-bundled before launching.** `npm start` runs `esbuild src/renderer.js --bundle --outfile=dist/bundle.js` first, then launches Electron. Editing `src/*.js` and skipping the bundle step won't show changes.
 - `dist/bundle.js` and `dist/bundle.js.map` are **generated** and already in `.gitignore`. Never commit them or hand-edit.
 - `npm run build:win` produces the NSIS installer in `release/`. `npm run pack` produces an unpacked dir (faster, for local testing).
-- There are **no tests, no linter, no type-checker, no formatter** configured. If you add them, also add the corresponding `npm` script in `package.json` and document it here.
+- `npm run test:rust` bundles the renderer and runs the Rust file-access tests. `npm run start:rust` starts the Tauri preview and `npm run build:rust` builds its portable executable. Use `cargo fmt --manifest-path src-tauri/Cargo.toml` for Rust formatting.
 
 ## Entry points
 
 - Electron main: `main.js`. Owns windows, menus, file I/O, folder-tree IPC (`fs:read-tree`, `fs:read-file`, `fs:stat`, `dialog:open-folder`).
 - Preload bridge: `preload.js`. Exposes `window.sumiAPI` via `contextBridge`.
+- Tauri preview: `src-tauri/src/main.rs`. `src/tauriBridge.js` exposes the same renderer API, and `scripts/stage-tauri.cjs` stages the shared frontend into an ignored build directory.
 - Renderer entry: `src/renderer.js` (bundled to `dist/bundle.js`, loaded by `src/index.html`).
 - UI shell: `src/index.html`. Settings panel, tab bar, **sidebar (file explorer)** and status bar markup all live here.
 - Sidebar explorer: `src/fileTree.js`. Renders the folder tree, expand/collapse, refresh, resize, active-file highlight. Talks to `main.js` only through `sumiAPI`.
@@ -44,7 +45,7 @@ The window API exposed by preload is **`window.sumiAPI`** (was `inkAPI` →  `so
 - **`#app-toolbar` is `-webkit-app-region: drag`**. Children override with `no-drag` (already set in `base.css`). New toolbar children will be draggable unless you set `no-drag` explicitly on them. *(Removed 2026-06-02 — the top app toolbar with file actions was deleted; window dragging now relies on the OS title bar / native frame.)*
 - **Menu actions** flow through one channel: `main.js` sends `menu:action` and `src/renderer.js` dispatches on the `action` field (`new-file`, `open-file`, `open-file-data`, `open-folder`, `open-folder-data`, `save-file`, `save-file-as`, `toggle-theme`, `toggle-sidebar`). Add new actions there, not as one-off IPC events.
 - **Tabs ↔ sidebar sync** uses DOM events, not imports: `tabs.js` dispatches `active-tab-changed` (with `detail.filePath`) and `fileTree.js` listens for it. Don't import one module into the other — it creates a cycle.
-- **Drag & drop**: handled in capture phase in `src/renderer.js` via `window.sumiAPI.getPathForFile(file)` (Electron 32+ API, exposed through preload). Dropped folders are detected with `sumiAPI.statPath()` and opened in the sidebar. Don't add another `drop` listener that doesn't `stopPropagation`, or you'll double-handle the event.
+- **Drag & drop**: Electron handles DOM drop events in `src/renderer.js` using `sumiAPI.getPathForFile()`. The Tauri preview receives paths in Rust and sends the existing menu actions to open files and folders.
 
 ## Dependencies
 

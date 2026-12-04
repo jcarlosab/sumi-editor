@@ -45,6 +45,23 @@ npm start
 
 ## Build
 
+### Rust preview on Windows
+
+The preview uses Tauri and WebView2 for the desktop shell, menus, dialogs and file access. It runs the same CodeMirror editor, tabs and themes as the Electron app.
+
+Install Rust 1.94 or later, Node.js, Microsoft C++ Build Tools and the WebView2 Runtime. With Cargo on your PATH, run:
+
+```powershell
+npm ci --ignore-scripts
+npm run start:rust
+npm run test:rust
+npm run build:rust
+```
+
+The release command writes `src-tauri/target/release/sumi-editor.exe`. The preview uses a separate settings profile and is distributed as a portable executable. Use the existing Electron installer for Windows file associations.
+
+### Electron
+
 ```bash
 # Unpacked build (fast, for local testing)
 npm run pack

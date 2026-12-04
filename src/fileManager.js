@@ -1,7 +1,14 @@
 export function initFileManager(editor, tabs) {
 
   async function openFile() {
-    const result = await window.sumiAPI.openFile()
+    openResult(await window.sumiAPI.openFile())
+  }
+
+  async function openFilePath(filePath) {
+    openResult(await window.sumiAPI.readFile(filePath))
+  }
+
+  function openResult(result) {
     if (!result) return
     if (result.error) {
       alert('Could not open file: ' + result.error)
@@ -39,6 +46,10 @@ export function initFileManager(editor, tabs) {
     const defaultName = tab.filePath || `${tab.title.replace(/\.(md|markdown|txt)$/i, '')}.md`
     const result  = await window.sumiAPI.saveFileAs(content, defaultName)
     if (!result) return
+    if (result.error) {
+      alert('Save failed: ' + result.error)
+      return
+    }
 
     tab.filePath = result.filePath
     try {
@@ -68,5 +79,5 @@ export function initFileManager(editor, tabs) {
     }, 1800)
   }
 
-  return { openFile, saveCurrentFile, saveCurrentFileAs }
+  return { openFile, openFilePath, saveCurrentFile, saveCurrentFileAs }
 }

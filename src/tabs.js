@@ -163,6 +163,7 @@ function updateWindowTitle() {
   document.title = tab
     ? `${tab.dirty ? '● ' : ''}${tab.title} — Sumi`
     : 'Sumi — Markdown Editor'
+  window.sumiAPI.setTitle?.(document.title)
 }
 
 // fileManager's "✓ Saved" flash temporarily replaces the path; restore it after

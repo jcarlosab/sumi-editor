@@ -5,6 +5,7 @@ import { initFileManager } from './fileManager.js'
 import { initSettings } from './settings.js'
 import { initFileTree } from './fileTree.js'
 import { hydrateIcons } from './icons.js'
+import './tauriBridge.js'
 
 // ── Bootstrap ────────────────────────────────────────────────────────────────
 hydrateIcons()
@@ -23,6 +24,7 @@ window.sumiAPI.onMenuAction(({ action, filePath, content, folderPath }) => {
   switch (action) {
     case 'new-file':         tabs.openNewTab(); break
     case 'open-file':        fileManager.openFile(); break
+    case 'open-file-path':   fileManager.openFilePath(filePath); break
     case 'open-file-data':   tabs.openFileInTab(filePath, content); break
     case 'open-folder':      fileTree.openFolder(); break
     case 'open-folder-data': fileTree.openFolderPath(folderPath); break
@@ -30,6 +32,7 @@ window.sumiAPI.onMenuAction(({ action, filePath, content, folderPath }) => {
     case 'save-file-as':     fileManager.saveCurrentFileAs(); break
     case 'toggle-theme':     settings.toggleTheme(); break
     case 'toggle-sidebar':   fileTree.toggleSidebar(); break
+    case 'reload':           window.location.reload(); break
   }
 })
 
@@ -68,6 +71,7 @@ document.addEventListener('dragover', (e) => {
 document.addEventListener('drop', async (e) => {
   e.preventDefault()
   e.stopPropagation()
+  if (!window.sumiAPI.getPathForFile) return
   for (const file of e.dataTransfer.files) {
     const filePath = window.sumiAPI.getPathForFile(file)
     const stat = filePath ? await window.sumiAPI.statPath(filePath) : null
