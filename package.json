@@ -9,7 +9,11 @@
     "start": "npm run bundle && electron .",
     "dev": "npm run bundle && electron . --inspect",
     "build:win": "npm run bundle && electron-builder --win",
-    "pack": "npm run bundle && electron-builder --dir"
+    "pack": "npm run bundle && electron-builder --dir",
+    "bundle:rust": "npm run bundle && node scripts/stage-tauri.cjs",
+    "start:rust": "npm run bundle:rust && cargo run --locked --manifest-path src-tauri/Cargo.toml",
+    "build:rust": "npm run bundle:rust && cargo build --locked --release --manifest-path src-tauri/Cargo.toml",
+    "test:rust": "npm run bundle:rust && cargo test --locked --manifest-path src-tauri/Cargo.toml"
   },
   "dependencies": {
     "@codemirror/commands": "^6.7.1",

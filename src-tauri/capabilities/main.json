@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Listen for native menu events and update the window title",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-set-title"]
+}
